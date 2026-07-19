@@ -232,6 +232,7 @@ size = Vector2(18, 16)
 
 [node name="TotemBlue" type="CharacterBody2D"]
 collision_layer = 65536
+collision_mask = 65793
 script = ExtResource("1_yhdaw")
 _projectile = ExtResource("2_ystih")
 _speed = 3
@@ -240,7 +241,7 @@ _is_facing_left = true
 _sprite_face_left = true
 _invincible_duration = 1.0
 _stagger = 0.0
-_is_attacking = true
+_is_attacking = false
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -15)

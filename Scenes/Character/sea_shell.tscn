@@ -244,6 +244,7 @@ height = 22.0
 
 [node name="SeaShell" type="CharacterBody2D"]
 collision_layer = 65536
+collision_mask = 65793
 script = ExtResource("1_wybmw")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

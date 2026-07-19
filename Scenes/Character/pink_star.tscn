@@ -331,7 +331,7 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wq0e6"]
 advance_mode = 2
-advance_expression = "not wants_to_attack"
+advance_expression = "not _wants_to_attack"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_gxxld"]
 states/Movement/node = SubResource("AnimationNodeStateMachine_i1fv4")

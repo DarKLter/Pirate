@@ -245,6 +245,7 @@ height = 22.0
 
 [node name="Seashell" type="CharacterBody2D"]
 collision_layer = 65536
+collision_mask = 65793
 script = ExtResource("1_il64k")
 _projectile = ExtResource("17_gbtbj")
 _is_facing_left = true
