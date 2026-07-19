@@ -2,6 +2,7 @@ class_name Hero extends Character
 
 @export var _has_sword : bool
 @onready var _attack_input_buffer : Timer = $HitBox/InputBuffer
+@warning_ignore("unused_private_class_variable")
 @onready var _cooldown : Timer = $HitBox/Cooldown
 var _sword : RigidBody2D
 
@@ -22,7 +23,8 @@ func drop_sword():
 	if not _has_sword:
 		return
 	_has_sword = false
-	_sword.be_dropped(global_position)
+	if _sword != null:
+		_sword.be_dropped(global_position)
 	_sword = null
 
 func _air_physics(delta : float):

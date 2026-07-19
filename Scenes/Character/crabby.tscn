@@ -439,11 +439,10 @@ _speed = 3
 _jump_dust = ExtResource("2_lkt21")
 _sprite_face_left = true
 _invincible_duration = 1.0
-_is_attacking = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -13)
-texture = ExtResource("33_xmo5a")
+texture = ExtResource("30_5fjay")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
 libraries = {

@@ -1660,7 +1660,6 @@ _density = -0.2
 _drag = 0.3
 _max_health = 10
 _invincible_duration = 1.0
-_is_attacking = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -12)
@@ -1673,6 +1672,9 @@ libraries = {
 
 [node name="AnimationTree" type="AnimationTree" parent="Sprite2D/AnimationPlayer"]
 root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_xsslb")
+}
 tree_root = SubResource("AnimationNodeStateMachine_2kid3")
 advance_expression_base_node = NodePath("../../..")
 anim_player = NodePath("..")
