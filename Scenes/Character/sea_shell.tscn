@@ -242,6 +242,9 @@ height = 22.0
 radius = 5.0
 height = 22.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_seashell_vision"]
+radius = 100.0
+
 [node name="SeaShell" type="CharacterBody2D"]
 collision_layer = 65536
 collision_mask = 65793

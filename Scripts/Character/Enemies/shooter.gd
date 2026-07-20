@@ -25,7 +25,7 @@ func fire():
 	_wants_to_fire = true
 
 func _spawn_projectile():
-dwa	var projectile = _projectile.instantiate()
+var projectile = _projectile.instantiate()
 	get_parent().add_child(projectile)
 	projectile.global_position = _p_origin.global_position
 	projectile.fire(Vector2.LEFT if _is_facing_left else Vector2.RIGHT, _p_speed, _p_damage, _p_duration)
