@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://ta51scs18s58"]
+[gd_scene load_steps=46 format=3 uid="uid://ta51scs18s58"]
 
 [ext_resource type="Script" path="res://Scripts/Character/Enemies/shooter.gd" id="1_rk7c0"]
 [ext_resource type="PackedScene" uid="uid://yry0gs8v0o00" path="res://Scenes/Dust/jump_dust.tscn" id="2_hnn46"]
@@ -233,17 +233,24 @@ height = 20.0
 radius = 5.0
 height = 22.0
 
-[node name="TotemGreen" type="CharacterBody2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_totem_vision"]
+radius = 100.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(32, 32)
+
+[node name="TotemRed" type="CharacterBody2D"]
 collision_layer = 65536
-script = ExtResource("1_rk7c0")
-_projectile = ExtResource("2_teokv")
+collision_mask = 65793
+script = ExtResource("1_rk7c0")   # use the same script resource ID as in your file
+_projectile = ExtResource("2_teokv")   # reference to red totem's projectile scene
 _speed = 3
-_jump_dust = ExtResource("2_hnn46")
+_jump_dust = ExtResource("2_hnn46")   # jump dust resource if used
 _is_facing_left = true
 _sprite_face_left = true
 _invincible_duration = 1.0
 _stagger = 0.0
-_is_attacking = true
+_is_attacking = false
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -16)
@@ -339,15 +346,25 @@ rotation = 1.5708
 shape = SubResource("CapsuleShape2D_7l3sf")
 
 [node name="Vision" type="Area2D" parent="."]
+collision_layer = 524288
+collision_mask = 256
+monitorable = false
 
 [node name="FieldOfVision" type="CollisionShape2D" parent="Vision"]
 position = Vector2(-56, -16)
+shape = SubResource("CircleShape2D_totem_vision")
 debug_color = Color(0.529412, 0.537255, 0.541176, 0.419608)
 
 [node name="LineOfSight" type="RayCast2D" parent="Vision"]
 position = Vector2(0, -16)
+target_position = Vector2(-64, 0)
 collision_mask = 257
 
 [node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_hitbox")
+debug_color = Color(0.980392, 0, 0.396078, 0.419608)
 
 [connection signal="timeout" from="Timer" to="." method="fire"]

@@ -18,6 +18,8 @@ func fire(direction : Vector2, speed : float, damage : int, duration : float):
 	_damage = damage
 	if duration > 0:
 		_timer.start(duration)
+		if not _timer.timeout.is_connected(_break):
+			_timer.timeout.connect(_break)
 
 func _process(delta : float):
 	if not _is_destroyed:
@@ -27,7 +29,10 @@ func _break():
 	_sprite.texture = _destroyed
 	_is_destroyed = true
 	collision_mask = 0
-	_timer.timeout.disconnect(_break)
+
+	if _timer.timeout.is_connected(_break):
+		_timer.timeout.disconnect(_break)
+
 	_timer.start(0.1)
 	await _timer.timeout
 	_sprite.visible = false
@@ -36,11 +41,11 @@ func _break():
 	await _timer.timeout
 	queue_free()
 
-func _on_area_entered(area : Node2D):
+func _on_area_entered(area : Area2D):
 	var _character = area.get_parent()
 	if _character is Hero:
 		_character.take_damage(_damage, (area.global_position - global_position).normalized())
 		_break()
 
-func _on_area_exited(_area : Node2D):
+func _on_area_exited(_area : Area2D):
 	_break()
